@@ -1,0 +1,266 @@
+{
+  "resumen": {
+    "n": 9,
+    "nuevaTop1": 7,
+    "actualTop1": 6
+  },
+  "filas": [
+    {
+      "caso": "W1",
+      "nuevaPrincipal": "Teide",
+      "nuevaGeoPrincipal": "Teide",
+      "nuevaConfianza": "probable",
+      "nuevaSegunda": {
+        "modelo": "Qwen3.8-27B (Groq, gratuito)",
+        "id": "wikidata:0",
+        "nombre": "Teide",
+        "confianza": "seguro",
+        "motivo": "La silueta cónica y prominente coincide con el Teide, que además tiene el mayor score geométrico."
+      },
+      "nuevaAlineacion": {
+        "yawOffsetDeg": -14.5,
+        "pitchDeg": 4.3,
+        "escalaVertical": 0.89,
+        "rmseDeg": 1.126,
+        "calidad": 0.495,
+        "columnas": 160
+      },
+      "nuevaAcierta": true,
+      "nuevaError": null,
+      "msNueva": 38439,
+      "actualPrincipal": "Teide",
+      "actualConfianza": "seguro",
+      "actualModelo": "Qwen3.8-27B (Groq)",
+      "actualAcierta": true,
+      "actualError": null,
+      "msActual": 31061
+    },
+    {
+      "caso": "W2",
+      "nuevaPrincipal": "Teide",
+      "nuevaGeoPrincipal": "Risco Verde",
+      "nuevaConfianza": "no concluyente",
+      "nuevaSegunda": {
+        "modelo": "Qwen3.8-27B (Groq, gratuito)",
+        "id": "osm:6447099369",
+        "nombre": "Teide",
+        "confianza": "seguro",
+        "motivo": "La cumbre nevada y prominente en el fondo coincide con la altitud y posición del Teide."
+      },
+      "nuevaAlineacion": {
+        "yawOffsetDeg": -14.5,
+        "pitchDeg": 24.05,
+        "escalaVertical": 0.7,
+        "rmseDeg": 9.487,
+        "calidad": 0.003,
+        "columnas": 160
+      },
+      "nuevaAcierta": true,
+      "nuevaError": null,
+      "msNueva": 18214,
+      "actualPrincipal": "Teide",
+      "actualConfianza": "seguro",
+      "actualModelo": "GPT-4o mini (Vercel AI Gateway)",
+      "actualAcierta": true,
+      "actualError": null,
+      "msActual": 7588
+    },
+    {
+      "caso": "W4",
+      "nuevaPrincipal": null,
+      "nuevaGeoPrincipal": null,
+      "nuevaConfianza": null,
+      "nuevaSegunda": null,
+      "nuevaAlineacion": null,
+      "nuevaAcierta": false,
+      "nuevaError": "Sin datos de cumbres: Overpass saturado y sin respaldo local.",
+      "msNueva": 36022,
+      "actualPrincipal": null,
+      "actualConfianza": null,
+      "actualModelo": null,
+      "actualAcierta": false,
+      "actualError": "Faltan la foto, la posición o las candidatas.",
+      "msActual": 38961
+    },
+    {
+      "caso": "W5",
+      "nuevaPrincipal": "Mont Blanc / Monte Bianco",
+      "nuevaGeoPrincipal": "Rocher de la Tournette",
+      "nuevaConfianza": "no concluyente",
+      "nuevaSegunda": {
+        "modelo": "Qwen3.8-27B (Groq, gratuito)",
+        "id": "osm:281399025",
+        "nombre": "Mont Blanc / Monte Bianco",
+        "confianza": "seguro",
+        "motivo": "La cumbre más prominente y alta visible en el centro de la imagen corresponde al Mont Blanc."
+      },
+      "nuevaAlineacion": {
+        "yawOffsetDeg": -14.5,
+        "pitchDeg": 10.23,
+        "escalaVertical": 0.7,
+        "rmseDeg": 4.901,
+        "calidad": 0.047,
+        "columnas": 160
+      },
+      "nuevaAcierta": true,
+      "nuevaError": null,
+      "msNueva": 19068,
+      "actualPrincipal": "Mont Blanc / Monte Bianco",
+      "actualConfianza": "seguro",
+      "actualModelo": "Qwen3.8-27B (Groq)",
+      "actualAcierta": true,
+      "actualError": null,
+      "msActual": 25506
+    },
+    {
+      "caso": "W6",
+      "nuevaPrincipal": "Mont Blanc / Monte Bianco",
+      "nuevaGeoPrincipal": "Rocher de la Tournette",
+      "nuevaConfianza": "no concluyente",
+      "nuevaSegunda": {
+        "modelo": "Qwen3.8-27B (Groq, gratuito)",
+        "id": "osm:281399025",
+        "nombre": "Mont Blanc / Monte Bianco",
+        "confianza": "probable",
+        "motivo": "Es la cumbre más prominente y cercana al centro del encuadre, coincidiendo con la posición angular casi nula."
+      },
+      "nuevaAlineacion": {
+        "yawOffsetDeg": 1.55,
+        "pitchDeg": 6.45,
+        "escalaVertical": 0.7,
+        "rmseDeg": 2.635,
+        "calidad": 0.193,
+        "columnas": 160
+      },
+      "nuevaAcierta": true,
+      "nuevaError": null,
+      "msNueva": 23435,
+      "actualPrincipal": null,
+      "actualConfianza": null,
+      "actualModelo": null,
+      "actualAcierta": false,
+      "actualError": "Faltan la foto, la posición o las candidatas.",
+      "msActual": 36999
+    },
+    {
+      "caso": "W7",
+      "nuevaPrincipal": "Mola de Lord",
+      "nuevaGeoPrincipal": "Mola de Lord",
+      "nuevaConfianza": "probable",
+      "nuevaSegunda": {
+        "modelo": "Qwen3.8-27B (Groq, gratuito)",
+        "id": "wikidata:2037",
+        "nombre": "Mola de Lord",
+        "confianza": "seguro",
+        "motivo": "Es la cumbre más cercana y coincide con la formación rocosa prominente en primer plano."
+      },
+      "nuevaAlineacion": {
+        "yawOffsetDeg": -9.1,
+        "pitchDeg": -6.68,
+        "escalaVertical": 0.7,
+        "rmseDeg": 2.875,
+        "calidad": 0.166,
+        "columnas": 160
+      },
+      "nuevaAcierta": true,
+      "nuevaError": null,
+      "msNueva": 40571,
+      "actualPrincipal": "Mola de Lord",
+      "actualConfianza": "seguro",
+      "actualModelo": "GPT-4o mini (Vercel AI Gateway)",
+      "actualAcierta": true,
+      "actualError": null,
+      "msActual": 32814
+    },
+    {
+      "caso": "W8",
+      "nuevaPrincipal": "Tuc de Marimanha",
+      "nuevaGeoPrincipal": "Tuc de Marimanha",
+      "nuevaConfianza": "no concluyente",
+      "nuevaSegunda": {
+        "modelo": "Qwen3.8-27B (Groq, gratuito)",
+        "id": "osm:1304106414",
+        "nombre": "Tuc de Marimanha",
+        "confianza": "probable",
+        "motivo": "Es la cumbre con mayor puntuación geométrica y se alinea con la formación rocosa prominente visible en el centro-izquierda del paisaje."
+      },
+      "nuevaAlineacion": {
+        "yawOffsetDeg": 4.05,
+        "pitchDeg": -8.45,
+        "escalaVertical": 0.7,
+        "rmseDeg": 0.86,
+        "calidad": 0.584,
+        "columnas": 160
+      },
+      "nuevaAcierta": true,
+      "nuevaError": null,
+      "msNueva": 19680,
+      "actualPrincipal": "Tuc de Marimanha",
+      "actualConfianza": "seguro",
+      "actualModelo": "GPT-4o mini (Vercel AI Gateway)",
+      "actualAcierta": true,
+      "actualError": null,
+      "msActual": 25566
+    },
+    {
+      "caso": "W10",
+      "nuevaPrincipal": "Zanburu",
+      "nuevaGeoPrincipal": "Zanburu",
+      "nuevaConfianza": "no concluyente",
+      "nuevaSegunda": {
+        "modelo": "Qwen3.8-27B (Groq, gratuito)",
+        "id": "wikidata:3488",
+        "nombre": "Zanburu",
+        "confianza": "probable",
+        "motivo": "Es la candidata más cercana y con mayor puntuación geométrica, encajando con la prominente formación rocosa del primer plano."
+      },
+      "nuevaAlineacion": {
+        "yawOffsetDeg": 0.1,
+        "pitchDeg": -4.2,
+        "escalaVertical": 0.7,
+        "rmseDeg": 3.078,
+        "calidad": 0.146,
+        "columnas": 160
+      },
+      "nuevaAcierta": false,
+      "nuevaError": null,
+      "msNueva": 6385,
+      "actualPrincipal": "Sollube",
+      "actualConfianza": "seguro",
+      "actualModelo": "GPT-4o mini (Vercel AI Gateway)",
+      "actualAcierta": false,
+      "actualError": null,
+      "msActual": 12048
+    },
+    {
+      "caso": "W11",
+      "nuevaPrincipal": "Gorbeiako gurutzea",
+      "nuevaGeoPrincipal": "Gorbeiako gurutzea",
+      "nuevaConfianza": "probable",
+      "nuevaSegunda": {
+        "modelo": "Qwen3.8-27B (Groq, gratuito)",
+        "id": "osm:511135960",
+        "nombre": "Gorbeiako gurutzea",
+        "confianza": "seguro",
+        "motivo": "La estructura visible en la cumbre coincide con el monumento del Gorbeia y su proximidad y alineación son las más altas."
+      },
+      "nuevaAlineacion": {
+        "yawOffsetDeg": -14.5,
+        "pitchDeg": 3.59,
+        "escalaVertical": 0.7,
+        "rmseDeg": 2.693,
+        "calidad": 0.186,
+        "columnas": 160
+      },
+      "nuevaAcierta": true,
+      "nuevaError": null,
+      "msNueva": 17950,
+      "actualPrincipal": "Gorbeiako gurutzea",
+      "actualConfianza": "seguro",
+      "actualModelo": "GPT-4o mini (Vercel AI Gateway)",
+      "actualAcierta": true,
+      "actualError": null,
+      "msActual": 6423
+    }
+  ]
+}

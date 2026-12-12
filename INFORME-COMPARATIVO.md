@@ -96,3 +96,34 @@ Docker en el Oracle (`127.0.0.1:3920`, volumen `data/` con SQLite y
 caché DEM), ruta nginx `jpecina.duckdns.org/cumbre-clara/`, despliegue
 guiado en `DEPLOY.md`. Pendiente de ejecutar con Jon y verificar en
 producción: hasta entonces no está «terminada» según su definición.
+
+## Benchmark app completa vs app completa (2026-12-12, fotos reales)
+
+9 fotos reales de Wikimedia Commons (W1-W11 del diseño de benchmark),
+cada app completa con su VLM gratuito, cuota aprobada por el propietario.
+Cumbre Clara vía su API pública en Oracle (horizonte real extraído +
+desempate VLM Groq cuando la geometría no da «seguro»); montes-en-foto
+vía su API pública con candidatas de su propio geo.js (sin foto anotada
+ni imagen de horizonte: diferencia de protocolo declarada).
+
+| Caso | Esperada | Cumbre Clara | montes-en-foto |
+|---|---|---|---|
+| W1 Teide | Teide | Teide (probable) ✓ | Teide (seguro) ✓ |
+| W2 Teide | Teide | Teide (VLM rescató; geo: Risco Verde) ✓ | Teide (seguro) ✓ |
+| W4 Matterhorn | Matterhorn | error: Overpass saturado, sin respaldo fuera de España ✗ | error: sin candidatas ✗ |
+| W5 Mont Blanc | Mont Blanc | Mont Blanc (VLM rescató) ✓ | Mont Blanc (seguro) ✓ |
+| W6 Mont Blanc | Mont Blanc | Mont Blanc (VLM rescató) ✓ | error: sin candidatas ✗ |
+| W7 Mola de Lord | Mola de Lord | Mola de Lord (probable) ✓ | Mola de Lord (seguro) ✓ |
+| W8 Marimanha | Tuc de Marimanha | Tuc de Marimanha ✓ | Tuc de Marimanha (seguro) ✓ |
+| W10 Aldamin | Aldamin | Zanburu (no concluyente) ✗ | Sollube (seguro) ✗ falso seguro |
+| W11 Gorbea | Gorbea | Gorbeiako gurutzea (probable) ✓ | Gorbeiako gurutzea (seguro) ✓ |
+
+**Marcador top-1: Cumbre Clara 7/9 · montes-en-foto 6/9.**
+Sin contar errores de infraestructura (W4 ambas, W6 montes):
+Cumbre Clara 7/8, montes-en-foto 6/7.
+El desempate VLM rescató 3 casos donde la geometría sola fallaba
+(W2, W5, W6), confirmando el diseño híbrido. Falsos «seguro»:
+Cumbre Clara 0, montes-en-foto 1 (W10). Latencia mediana por caso
+completo: ~19 s Cumbre Clara, ~26 s montes-en-foto (incluye VLM).
+Muestra pequeña e icónica: no extrapolar porcentajes; hacen falta
+30+ casos no icónicos para una afirmación fina.
