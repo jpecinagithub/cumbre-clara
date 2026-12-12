@@ -1,4 +1,4 @@
-const CACHE = 'cumbre-clara-v1';
+const CACHE = 'cumbre-clara-v2';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'horizon.js', 'exif.js',
   'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {

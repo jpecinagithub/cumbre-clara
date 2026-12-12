@@ -18,6 +18,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -58,6 +59,10 @@
       </label>
     </div>
     <p class="status" id="estadoFoto" role="status"></p>
+    <div class="map-wrap">
+      <div id="mapa" aria-label="Map"></div>
+      <button id="btnCentrarMapa" type="button" class="btn btn-small map-center" data-i18n="centerMap">Center</button>
+    </div>
   </section>
 
   <section class="panel" aria-label="Identification">
@@ -108,6 +113,7 @@
   <p data-i18n="footerData">Peaks © OpenStreetMap contributors (ODbL) · Terrain: IGN/IDEE (Spain) &amp; AWS Terrain Tiles · No paid services.</p>
   <p><span data-i18n="by">By</span> Jon Peciña · <a href="mailto:jpecina@gmail.com">jpecina@gmail.com</a></p>
 </footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

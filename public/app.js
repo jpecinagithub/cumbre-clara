@@ -21,7 +21,7 @@ const STRINGS = {
     visible: 'visible', hidden: 'hidden by terrain', unknownVis: 'visibility unknown',
     thanks: 'Thanks — recorded.', secondNeeds: 'Second opinion needs the photo and a result first.',
     photoReady: 'Photo ready. Horizon extracted on-device.',
-    exif: 'EXIF position/heading applied.', gps: 'GPS', compassLooking: 'Heading',
+    exif: 'EXIF position/heading applied.', gps: 'GPS', compassLooking: 'Heading', centerMap: 'Center',
   },
   es: {
     tagline: 'Reconocimiento de montañas por geometría, no por adivinación',
@@ -41,7 +41,7 @@ const STRINGS = {
     visible: 'visible', hidden: 'tapada por el relieve', unknownVis: 'visibilidad desconocida',
     thanks: 'Gracias, registrado.', secondNeeds: 'La segunda opinión necesita foto y resultado primero.',
     photoReady: 'Foto lista. Horizonte extraído en el dispositivo.',
-    exif: 'Posición/rumbo EXIF aplicados.', gps: 'GPS', compassLooking: 'Rumbo',
+    exif: 'Posición/rumbo EXIF aplicados.', gps: 'GPS', compassLooking: 'Rumbo', centerMap: 'Centrar',
   },
 };
 let lang = localStorage.getItem('cumbre-clara-lang') === 'es' ? 'es' : 'en';
@@ -79,6 +79,7 @@ if ('geolocation' in navigator) {
     }
     altitud = p.coords.altitude;
     $('estadoGps').textContent = `📍 ${t().gps} ±${Math.round(p.coords.accuracy)} m`;
+    actualizarMapa();
   }, () => { $('estadoGps').textContent = '📍 GPS —'; },
   { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
 }
@@ -101,6 +102,7 @@ function alOrientar(e) {
     $('sliderRumbo').value = rumboSuave;
   }
   $('estadoBrujula').textContent = `🧭 ${t().compassLooking} ${Math.round(rumboSuave)}°`;
+  actualizarMapa();
 }
 $('btnBrujula').onclick = async () => {
   try {
@@ -268,6 +270,8 @@ $('btnIdentificar').onclick = async () => {
     if (!r.ok) throw new Error(datos.error || `HTTP ${r.status}`);
     resultado = datos;
     mostrarResultado();
+    actualizarMapa();
+    picosEnMapa();
     dibujar();
     decir('');
     // Desempate VLM gratuito automático si el servidor lo tiene
@@ -338,5 +342,84 @@ async function segundaOpinion() {
 }
 $('btnSegunda').onclick = segundaOpinion;
 
+
+/* Mapa topográfico (OpenTopoMap, gratuito): posición, cono de visión
+   según rumbo y encuadre, y cumbres candidatas tras identificar.
+   Se puede mover y hacer zoom con los dedos (Leaflet). */
+let mapa = null, marcadorPos = null, conoVision = null, capaPicos = null;
+let mapaCentrado = false;
+function destino(lat, lon, rumbo, metros) {
+  const d = metros / 6371000, r = rumbo * Math.PI / 180;
+  const f1 = lat * Math.PI / 180, l1 = lon * Math.PI / 180;
+  const f2 = Math.asin(Math.sin(f1) * Math.cos(d) + Math.cos(f1) * Math.sin(d) * Math.cos(r));
+  const l2 = l1 + Math.atan2(Math.sin(r) * Math.sin(d) * Math.cos(f1),
+    Math.cos(d) - Math.sin(f1) * Math.sin(f2));
+  return [f2 * 180 / Math.PI, l2 * 180 / Math.PI];
+}
+function iniciarMapa() {
+  if (mapa || typeof L === 'undefined') return;
+  mapa = L.map('mapa', { zoomControl: true, attributionControl: true })
+    .setView([42.47, -2.45], 11);
+  L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+    maxZoom: 17,
+    attribution: '© OpenStreetMap (ODbL) · SRTM · © OpenTopoMap (CC-BY-SA)',
+  }).addTo(mapa);
+  capaPicos = L.layerGroup().addTo(mapa);
+}
+function actualizarMapa(centrar = false) {
+  iniciarMapa();
+  if (!mapa) return;
+  const lat = Number($('inLat').value), lon = Number($('inLon').value);
+  const rumbo = Number($('inRumbo').value), fov = Number($('inFov').value) || 75;
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || (lat === 0 && lon === 0)) return;
+  if (!marcadorPos) {
+    marcadorPos = L.circleMarker([lat, lon], {
+      radius: 8, color: '#fff', weight: 2, fillColor: '#1a73e8', fillOpacity: 1,
+    }).addTo(mapa);
+  } else marcadorPos.setLatLng([lat, lon]);
+  if (Number.isFinite(rumbo)) {
+    const alcance = 6000;
+    const puntos = [[lat, lon]];
+    for (let a = -fov / 2; a <= fov / 2; a += 5) {
+      puntos.push(destino(lat, lon, rumbo + a, alcance));
+    }
+    if (!conoVision) {
+      conoVision = L.polygon(puntos, {
+        color: '#f2a03d', weight: 1, fillColor: '#f2a03d', fillOpacity: 0.18,
+      }).addTo(mapa);
+    } else conoVision.setLatLngs(puntos);
+  }
+  if (centrar || !mapaCentrado) {
+    mapa.setView([lat, lon], Math.max(mapa.getZoom(), 12));
+    mapaCentrado = true;
+  }
+}
+function picosEnMapa() {
+  if (!mapa || !resultado) return;
+  capaPicos.clearLayers();
+  const lat = Number($('inLat').value), lon = Number($('inLon').value);
+  const limites = [[lat, lon]];
+  for (const c of resultado.candidatas.slice(0, 12)) {
+    if (!Number.isFinite(c.lat) || !Number.isFinite(c.lon)) continue;
+    const esPrincipal = resultado.principal === c.nombre;
+    const m = L.circleMarker([c.lat, c.lon], {
+      radius: esPrincipal ? 7 : 5, color: '#fff', weight: 2,
+      fillColor: esPrincipal ? '#e4572e' : '#0e2a2e', fillOpacity: 0.95,
+    }).addTo(capaPicos);
+    m.bindTooltip(`${c.nombre}${c.ele ? ` ${c.ele} m` : ''}`, {
+      permanent: esPrincipal, direction: 'top',
+      className: 'peak-label' + (esPrincipal ? ' main' : ''),
+    });
+    if (esPrincipal) limites.push([c.lat, c.lon]);
+  }
+  if (limites.length > 1) mapa.fitBounds(limites, { padding: [30, 30], maxZoom: 13 });
+}
+$('btnCentrarMapa').onclick = () => actualizarMapa(true);
+['inLat', 'inLon', 'inRumbo', 'inFov'].forEach(id =>
+  $(id).addEventListener('input', () => actualizarMapa()));
+$('sliderRumbo').addEventListener('input', () => actualizarMapa());
+
 aplicarIdioma();
+iniciarMapa();
+actualizarMapa();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
