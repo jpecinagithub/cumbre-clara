@@ -1,0 +1,520 @@
+{
+  "resumen": {
+    "n": 32,
+    "nuevaTop1": 23,
+    "nuevaTop3": 29,
+    "montesGeoTop1": 22
+  },
+  "filas": [
+    {
+      "id": "N1",
+      "esperada": "Cerro de Gorría",
+      "nuevaPrincipal": "Cerro de Gorría",
+      "nuevaConfianza": "probable",
+      "nuevaTop3": [
+        "Cerro de Gorría"
+      ],
+      "montesGeoTop": "Cerro de Gorría",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N2",
+      "esperada": "Gran Tuc de Colomèrs",
+      "nuevaPrincipal": "Gran Tuc de Colomèrs",
+      "nuevaConfianza": "probable",
+      "nuevaTop3": [
+        "Gran Tuc de Colomèrs",
+        "Tuc Blanc",
+        "Cap de la Pala Alta d’Estany Llong"
+      ],
+      "montesGeoTop": "Gran Tuc de Colomèrs",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N3",
+      "esperada": "Iroite",
+      "nuevaPrincipal": "Iroite",
+      "nuevaConfianza": "no concluyente",
+      "nuevaTop3": [
+        "Iroite",
+        "Iroite",
+        "Outeiro Xeitoso"
+      ],
+      "montesGeoTop": "Iroite",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N4",
+      "esperada": "Monte Aloya",
+      "nuevaPrincipal": "Monte Aloya",
+      "nuevaConfianza": "no concluyente",
+      "nuevaTop3": [
+        "Monte Aloya",
+        "Monte del Quinxo",
+        "Serra de Santa Eufemia"
+      ],
+      "montesGeoTop": "Monte Aloya",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N5",
+      "esperada": "Monte Arabí",
+      "nuevaPrincipal": "Arabí",
+      "nuevaConfianza": "probable",
+      "nuevaTop3": [
+        "Arabí",
+        "Alto del Cinto de la Cabra",
+        "Puntal de las Carboneras"
+      ],
+      "montesGeoTop": "Arabí",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N6",
+      "esperada": "Monte Faro",
+      "nuevaPrincipal": "A Ermida",
+      "nuevaConfianza": "no concluyente",
+      "nuevaTop3": [
+        "A Ermida",
+        "O Faro",
+        "Mirante"
+      ],
+      "montesGeoTop": "O Faro",
+      "error": null,
+      "nuevaAcierta": false,
+      "nuevaTop3Acierta": false,
+      "montesAcierta": false
+    },
+    {
+      "id": "N7",
+      "esperada": "Monte Pindo",
+      "nuevaPrincipal": "A Pena da Moa",
+      "nuevaConfianza": "no concluyente",
+      "nuevaTop3": [
+        "A Pena da Moa",
+        "Alto das Cortes",
+        "Alto das Cortes"
+      ],
+      "montesGeoTop": "Alto de Montemaior",
+      "error": null,
+      "nuevaAcierta": false,
+      "nuevaTop3Acierta": false,
+      "montesAcierta": false
+    },
+    {
+      "id": "N8",
+      "esperada": "Monte San Antón",
+      "nuevaPrincipal": "Monte de San Antón",
+      "nuevaConfianza": "probable",
+      "nuevaTop3": [
+        "Monte de San Antón",
+        "Matanza",
+        "Torrecilla"
+      ],
+      "montesGeoTop": "Monte de San Antón",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N9",
+      "esperada": "Monte Xiabre",
+      "nuevaPrincipal": "O Sobreiro",
+      "nuevaConfianza": "probable",
+      "nuevaTop3": [
+        "O Sobreiro",
+        "Monte Xiabre",
+        "Alto da Meda"
+      ],
+      "montesGeoTop": "O Sobreiro",
+      "error": null,
+      "nuevaAcierta": false,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": false
+    },
+    {
+      "id": "N10",
+      "esperada": "Peña Amaya",
+      "nuevaPrincipal": "Sierra del Brezo",
+      "nuevaConfianza": "no concluyente",
+      "nuevaTop3": [
+        "Peña Amaya",
+        "Peña Ulaña",
+        "Sierra del Brezo"
+      ],
+      "montesGeoTop": "Peña Amaya",
+      "error": null,
+      "nuevaAcierta": false,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N11",
+      "esperada": "Peña Isasa",
+      "nuevaPrincipal": "Peña Isasa",
+      "nuevaConfianza": "no concluyente",
+      "nuevaTop3": [
+        "Peña Isasa",
+        "Peñalmonte",
+        "La Serrezuela"
+      ],
+      "montesGeoTop": "Peñalmonte",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": false
+    },
+    {
+      "id": "N12",
+      "esperada": "Peña Mea",
+      "nuevaPrincipal": "Peña Mea",
+      "nuevaConfianza": "probable",
+      "nuevaTop3": [
+        "Peña Mea",
+        "Picu La Llanza",
+        "Picón de Pedromoro"
+      ],
+      "montesGeoTop": "Peña Mea",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N13",
+      "esperada": "Peña Montañesa",
+      "nuevaPrincipal": "La Tuca",
+      "nuevaConfianza": "no concluyente",
+      "nuevaTop3": [
+        "La Tuca",
+        "Peña Montañesa o Picón de Libro",
+        "Peña Foratata"
+      ],
+      "montesGeoTop": "La Tuca",
+      "error": null,
+      "nuevaAcierta": false,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": false
+    },
+    {
+      "id": "N14",
+      "esperada": "Peña Ubiña",
+      "nuevaPrincipal": "Peña Ubiña",
+      "nuevaConfianza": "no concluyente",
+      "nuevaTop3": [
+        "Peña Ubiña",
+        "Sierra de Carroceda",
+        "Peña Mea"
+      ],
+      "montesGeoTop": "Pico Torres",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": false
+    },
+    {
+      "id": "N15",
+      "esperada": "Peña de Francia",
+      "nuevaPrincipal": "Peña de Francia",
+      "nuevaConfianza": "probable",
+      "nuevaTop3": [
+        "Peña de Francia",
+        "Pico del Robledo",
+        "Alto de Leras"
+      ],
+      "montesGeoTop": "Peña de Francia",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N16",
+      "esperada": "Peña de Martos",
+      "nuevaPrincipal": "Peña de Martos",
+      "nuevaConfianza": "probable",
+      "nuevaTop3": [
+        "Peña de Martos",
+        "Grana",
+        "Alto de los Noguerones"
+      ],
+      "montesGeoTop": "Peña de Martos",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N17",
+      "esperada": "Peña de los Enamorados",
+      "nuevaPrincipal": "Peña de los Enamorados",
+      "nuevaConfianza": "no concluyente",
+      "nuevaTop3": [
+        "Peña de los Enamorados",
+        "pico de la Tiñosa",
+        "Cerro de Santa Lucía"
+      ],
+      "montesGeoTop": "Peña de los Enamorados",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N18",
+      "esperada": "Peñas del Chache",
+      "nuevaPrincipal": "Montaña Ganada",
+      "nuevaConfianza": "probable",
+      "nuevaTop3": [
+        "Montaña Ganada",
+        "Cerro Terroso",
+        "Peñas del Chache"
+      ],
+      "montesGeoTop": "Montaña Ganada",
+      "error": null,
+      "nuevaAcierta": false,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": false
+    },
+    {
+      "id": "N19",
+      "esperada": "Pic de Sauvegarde",
+      "nuevaPrincipal": "Pic de Sauvegarde / Pico Salvaguardia",
+      "nuevaConfianza": "probable",
+      "nuevaTop3": [
+        "Pic de Sauvegarde / Pico Salvaguardia",
+        "Pic de Sajust",
+        "Tuca d'el Cabo de la Tartera"
+      ],
+      "montesGeoTop": "Pic de Sauvegarde / Pico Salvaguardia",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N20",
+      "esperada": "Pico Sacro",
+      "nuevaPrincipal": "Pico Sacro",
+      "nuevaConfianza": "no concluyente",
+      "nuevaTop3": [
+        "Pico Sacro",
+        "Sierra del Faro",
+        "Monte Faro"
+      ],
+      "montesGeoTop": "Pico Sacro",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N21",
+      "esperada": "Pico Zapatero",
+      "nuevaPrincipal": "Pico Zapatero",
+      "nuevaConfianza": "no concluyente",
+      "nuevaTop3": [
+        "Pico Zapatero",
+        "Cancha Morena",
+        "Risco del Sol"
+      ],
+      "montesGeoTop": "Pico Zapatero",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N22",
+      "esperada": "Pico de la Miel",
+      "nuevaPrincipal": "Pico De La Miel",
+      "nuevaConfianza": "probable",
+      "nuevaTop3": [
+        "Pico De La Miel",
+        "Cancho de la Bola",
+        "Peña del Águila"
+      ],
+      "montesGeoTop": "Pico De La Miel",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N23",
+      "esperada": "Puig Major",
+      "nuevaPrincipal": "Morro d'en Pelut",
+      "nuevaConfianza": "no concluyente",
+      "nuevaTop3": [
+        "Morro d'en Pelut",
+        "Puig Major - espoló NE",
+        "Agulla des Frare"
+      ],
+      "montesGeoTop": "Puig Major - espoló NE",
+      "error": null,
+      "nuevaAcierta": false,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N24",
+      "esperada": "Puig Neulós",
+      "nuevaPrincipal": "Puig Neulós",
+      "nuevaConfianza": "probable",
+      "nuevaTop3": [
+        "Puig de Pradets",
+        "Puig Neulós",
+        "Pic du Canigou"
+      ],
+      "montesGeoTop": "Puig Neulós",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N25",
+      "esperada": "Puig d'en Cama",
+      "nuevaPrincipal": "Puig d'en Cama",
+      "nuevaConfianza": "no concluyente",
+      "nuevaTop3": [
+        "Puig d'en Cama",
+        "Muntanya del Pal",
+        "Puig d'en Gulló"
+      ],
+      "montesGeoTop": "Muntanya del Pal",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": false
+    },
+    {
+      "id": "N26",
+      "esperada": "Puig de les Cadiretes",
+      "nuevaPrincipal": "Puig de ses Cadiretes",
+      "nuevaConfianza": "no concluyente",
+      "nuevaTop3": [
+        "Puig de ses Cadiretes",
+        "Turó de Morou",
+        "Esquei de Morou"
+      ],
+      "montesGeoTop": "Puig de ses Cadiretes",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N27",
+      "esperada": "Puig de les Morreres",
+      "nuevaPrincipal": "Puig de les Morreres",
+      "nuevaConfianza": "probable",
+      "nuevaTop3": [
+        "Puig de les Morreres",
+        "Roc Cairat",
+        "l'Espluga del Feixar"
+      ],
+      "montesGeoTop": "Puig de les Morreres",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N28",
+      "esperada": "Cerro Masatrigo",
+      "nuevaPrincipal": "Cerro de los Agallares",
+      "nuevaConfianza": "no concluyente",
+      "nuevaTop3": [
+        "Cerro de los Agallares",
+        "Cruz de la Piñuela",
+        "Alto de las Poyatas"
+      ],
+      "montesGeoTop": "Cerro de los Agallares",
+      "error": null,
+      "nuevaAcierta": false,
+      "nuevaTop3Acierta": false,
+      "montesAcierta": false
+    },
+    {
+      "id": "N29",
+      "esperada": "Cerro Mencal",
+      "nuevaPrincipal": "Chullo",
+      "nuevaConfianza": "no concluyente",
+      "nuevaTop3": [
+        "Chullo",
+        "cerro Mencal",
+        "Calar de Santa Barbara"
+      ],
+      "montesGeoTop": "Calar de Santa Barbara",
+      "error": null,
+      "nuevaAcierta": false,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": false
+    },
+    {
+      "id": "N30",
+      "esperada": "Cerro de San Pedro",
+      "nuevaPrincipal": "Cerro de San Pedro",
+      "nuevaConfianza": "probable",
+      "nuevaTop3": [
+        "Cerro de San Pedro",
+        "Cerro del Cancho",
+        "Alto de la Peña"
+      ],
+      "montesGeoTop": "Cerro de San Pedro",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N31",
+      "esperada": "Monte de Magán",
+      "nuevaPrincipal": "Monte de Magán",
+      "nuevaConfianza": "probable",
+      "nuevaTop3": [
+        "Monte de Magán",
+        "Cabeza del Can",
+        "Sierra del Romeral"
+      ],
+      "montesGeoTop": "Monte de Magán",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    },
+    {
+      "id": "N32",
+      "esperada": "Puig d'Olorda",
+      "nuevaPrincipal": "Puig d'Olorda",
+      "nuevaConfianza": "probable",
+      "nuevaTop3": [
+        "Puig d'Olorda",
+        "Turó d'en Serra",
+        "Turó de Can Ribes"
+      ],
+      "montesGeoTop": "Puig d'Olorda",
+      "error": null,
+      "nuevaAcierta": true,
+      "nuevaTop3Acierta": true,
+      "montesAcierta": true
+    }
+  ]
+}

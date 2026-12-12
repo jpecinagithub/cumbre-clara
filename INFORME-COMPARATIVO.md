@@ -127,3 +127,24 @@ Cumbre Clara 0, montes-en-foto 1 (W10). Latencia mediana por caso
 completo: ~19 s Cumbre Clara, ~26 s montes-en-foto (incluye VLM).
 Muestra pequeña e icónica: no extrapolar porcentajes; hacen falta
 30+ casos no icónicos para una afirmación fina.
+
+## Benchmark ampliado no icónico (2026-12-12, 32 casos reales)
+
+32 fotos de Wikimedia Commons de cumbres españolas no icónicas con
+coordenadas de cámara verificadas (casos en
+`benchmark-casos-no-iconicos.json`). Cumbre Clara: identify en
+producción con horizonte real, geometría+alineación, sin VLM.
+montes-en-foto: su ranking geo.js sobre las mismas candidatas.
+Rumbo = azimut calculado observador->cumbre (la ficha rara vez da
+rumbo de cámara), así que mide ranking con rumbo perfecto, no brújula.
+
+**Top-1: Cumbre Clara 23/32 · montes-geo 22/32. Top-3 Cumbre Clara: 29/32.**
+Fallos compartidos (6): Monte Faro, Monte Pindo, Monte Xiabre,
+Peña Montañesa, Peñas del Chache, Cerro Masatrigo — macizos donde el
+nodo OSM de la cumbre esperada no es el dominante geométrico.
+Solo Cumbre Clara falla: Peña Amaya, Puig Major. Solo montes-geo
+falla: Peña Isasa, Peña Ubiña, Puig d'en Cama. Cerro Mencal: ambas
+mal con elecciones distintas. Ningún falso «seguro» de Cumbre Clara
+en los 9 fallos (probable/no concluyente).
+Pendiente: pasada con VLM de ambas apps (32 llamadas; montes-en-foto
+limita 15/h, requiere dos tandas).
