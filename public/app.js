@@ -69,6 +69,11 @@ $('langEn').onclick = () => { lang = 'en'; aplicarIdioma(); };
 $('langEs').onclick = () => { lang = 'es'; aplicarIdioma(); };
 
 function decir(texto) { $('estado').textContent = texto; }
+// Los nombres vienen de OSM: nunca a innerHTML sin escapar.
+function escaparHtml(texto) {
+  return String(texto).replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
 
 /* GPS */
 if ('geolocation' in navigator) {
@@ -314,7 +319,7 @@ function mostrarResultado() {
     const vis = c.visibilidad.visible === true ? t().visible
       : c.visibilidad.visible === false ? t().hidden : t().unknownVis;
     const ev = c.evidencia;
-    return `<li><div class="row"><span class="name">${c.nombre}</span>` +
+    return `<li><div class="row"><span class="name">${escaparHtml(c.nombre)}</span>` +
       `<span class="meta">${c.ele ?? '?'} m · ${c.distanciaKm} km · ${c.score}/100</span></div>` +
       `<div class="bar"><i style="width:${c.score}%"></i></div>` +
       `<div class="evidence">${vis} · margen ${c.visibilidad.margenDeg ?? '—'}° · ` +
@@ -417,7 +422,7 @@ function picosEnMapa() {
       radius: esPrincipal ? 7 : 5, color: '#fff', weight: 2,
       fillColor: esPrincipal ? '#e4572e' : '#0e2a2e', fillOpacity: 0.95,
     }).addTo(capaPicos);
-    m.bindTooltip(`${c.nombre}${c.ele ? ` ${c.ele} m` : ''}`, {
+    m.bindTooltip(`${escaparHtml(c.nombre)}${c.ele ? ` ${c.ele} m` : ''}`, {
       permanent: esPrincipal, direction: 'top',
       className: 'peak-label' + (esPrincipal ? ' main' : ''),
     });
