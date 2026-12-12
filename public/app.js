@@ -158,6 +158,7 @@ $('inputFoto').addEventListener('change', async e => {
     $('inRumbo').dataset.manual = '1';
   }
   if (Number.isFinite(exif.fov)) $('inFov').value = Math.round(exif.fov);
+  actualizarMapa(true); // la foto trae posición nueva: el mapa va a ella
   const img = new Image();
   img.onload = () => { prepararFoto(img); URL.revokeObjectURL(img.src); };
   img.src = URL.createObjectURL(file);
