@@ -5,10 +5,11 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:3920:3920"
+    # Claves VLM gratuitas opcionales en .env (GROQ_API_KEY, ZAI_API_KEY)
+    env_file:
+      - path: .env
+        required: false
     environment:
-      # Segunda opinión VLM gratuita opcional: descomenta solo si pones clave.
-      # GROQ_API_KEY: ${GROQ_API_KEY:-}
-      # ZAI_API_KEY: ${ZAI_API_KEY:-}
       NODE_ENV: production
     volumes:
       - ./data:/app/data
