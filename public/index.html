@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cumbre Clara — Mountain recognition</title>
+<meta name="description" content="Identify the peaks in your photo with DEM geometry, skyline alignment and OpenStreetMap. Free and open data.">
+<meta name="theme-color" content="#0e2a2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="icon.svg" alt="" width="40" height="40">
+    <div>
+      <h1>Cumbre Clara</h1>
+      <p data-i18n="tagline">Mountain recognition by geometry, not guesswork</p>
+    </div>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="langEn" type="button">EN</button>
+    <button id="langEs" type="button">ES</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage" aria-label="Photo">
+    <div class="stage-frame" id="stageFrame">
+      <video id="video" playsinline muted hidden></video>
+      <canvas id="lienzo" width="1280" height="960"></canvas>
+      <div class="stage-empty" id="stageEmpty">
+        <p class="stage-empty-title" data-i18n="emptyTitle">Point at the mountains</p>
+        <p data-i18n="emptyHint">Take a photo or upload one. Your photo stays on your device for the main analysis: only its horizon profile is sent.</p>
+      </div>
+    </div>
+    <div class="stage-actions">
+      <button id="btnCamara" type="button" class="btn" data-i18n="camera">Camera</button>
+      <label class="btn btn-file">
+        <span data-i18n="upload">Upload photo</span>
+        <input id="inputFoto" type="file" accept="image/*" hidden>
+      </label>
+      <button id="btnCapturar" type="button" class="btn" hidden data-i18n="capture">Capture</button>
+      <label class="toggle">
+        <input id="chkSkyline" type="checkbox" checked>
+        <span data-i18n="showSkyline">Synthetic skyline</span>
+      </label>
+    </div>
+    <p class="status" id="estadoFoto" role="status"></p>
+  </section>
+
+  <section class="panel" aria-label="Identification">
+    <div class="sensors">
+      <span id="estadoGps">GPS —</span>
+      <span id="estadoBrujula">🧭 —</span>
+      <button id="btnBrujula" type="button" class="btn btn-small" data-i18n="compass">Enable compass</button>
+    </div>
+
+    <details class="manual" open>
+      <summary data-i18n="manual">Position &amp; heading</summary>
+      <div class="grid2">
+        <label><span data-i18n="lat">Latitude</span><input id="inLat" type="number" step="0.00001" inputmode="decimal"></label>
+        <label><span data-i18n="lon">Longitude</span><input id="inLon" type="number" step="0.00001" inputmode="decimal"></label>
+        <label><span data-i18n="heading">Heading (°)</span><input id="inRumbo" type="number" step="1" min="0" max="359"></label>
+        <label><span data-i18n="fov">Horizontal FOV (°)</span><input id="inFov" type="number" step="1" min="25" max="120" value="75"></label>
+      </div>
+      <label class="slider"><span data-i18n="headingSlider">Fine heading</span>
+        <input id="sliderRumbo" type="range" min="0" max="359" step="0.5" value="0">
+      </label>
+    </details>
+
+    <button id="btnIdentificar" type="button" class="btn btn-primary" data-i18n="identify">Identify peaks</button>
+    <p class="status" id="estado" role="status"></p>
+
+    <article id="resultado" class="result" hidden>
+      <p class="result-kicker" data-i18n="mainPeak">Main peak</p>
+      <h2 id="principal"></h2>
+      <p id="confianza" class="confidence"></p>
+      <p id="explicacion"></p>
+      <p id="alineacion" class="alignment"></p>
+      <div class="feedback">
+        <span data-i18n="wasRight">Was it right?</span>
+        <button id="btnAcierto" type="button" class="btn btn-small">✓</button>
+        <button id="btnFallo" type="button" class="btn btn-small">✗</button>
+        <span id="feedbackEstado" class="status"></span>
+      </div>
+      <button id="btnSegunda" type="button" class="btn" data-i18n="secondOpinion">Free VLM second opinion</button>
+      <p id="segunda" class="status"></p>
+    </article>
+
+    <h3 class="candidates-title" data-i18n="candidates">Candidates with evidence</h3>
+    <ol id="candidatas" class="candidates"></ol>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="footerData">Peaks © OpenStreetMap contributors (ODbL) · Terrain: IGN/IDEE (Spain) &amp; AWS Terrain Tiles · No paid services.</p>
+  <p><span data-i18n="by">By</span> Jon Peciña · <a href="mailto:jpecina@gmail.com">jpecina@gmail.com</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"description":"Mountain recognition by DEM geometry and skyline alignment. Free open data, zero dependencies.","engines":{"node":">=22"},"name":"cumbre-clara","private":true,"scripts":{"benchmark":"node scripts/benchmark.mjs","start":"node server.mjs","test":"node --test tests/*.test.mjs"},"type":"module","version":"1.0.0"}

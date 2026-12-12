@@ -1,0 +1,6 @@
+data/tiles/
+data/*.db
+data/*.db-journal
+.env
+node_modules/
+benchmark-resultados.json
