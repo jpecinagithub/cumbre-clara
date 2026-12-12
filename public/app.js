@@ -206,6 +206,7 @@ function dibujar() {
   if ($('chkSkyline').checked && resultado.skyline) {
     const yaw = resultado.alineacion?.yawOffsetDeg || 0;
     const pitch = resultado.pitchDeg || 0;
+    const escalaV = resultado.escalaVertical || 1;
     const fovV = resultado.fovVDeg || 55;
     ctx.strokeStyle = 'rgba(242,160,61,.95)';
     ctx.lineWidth = Math.max(2, W / 500);
@@ -218,15 +219,24 @@ function dibujar() {
       if (ang === null) return;
       const x = (0.5 + Math.tan(dif * Math.PI / 180) /
         (2 * Math.tan(fov * Math.PI / 360))) * W;
-      const y = (0.5 - Math.tan((ang - pitch) * Math.PI / 180) /
+      const y = (0.5 - Math.tan(((ang - pitch) / escalaV) * Math.PI / 180) /
         (2 * Math.tan(fovV * Math.PI / 360))) * H;
       if (!empezado) { ctx.moveTo(x, y); empezado = true; } else ctx.lineTo(x, y);
     });
     ctx.stroke();
   }
-  const visibles = resultado.candidatas
-    .filter(c => c.x !== null && c.y !== null && c.visibilidad.visible !== false && c.score >= 35)
-    .slice(0, 10);
+  // Etiquetas sin solape: por score, separadas en horizontal;
+  // la principal siempre entra.
+  const candidatasEtiqueta = resultado.candidatas
+    .filter(c => c.x !== null && c.y !== null && c.visibilidad.visible !== false && c.score >= 35);
+  const visibles = [];
+  for (const c of candidatasEtiqueta) {
+    if (visibles.length >= 8) break;
+    const x = c.x * W;
+    if (resultado.principal !== c.nombre &&
+        visibles.some(v => Math.abs(v.x * W - x) < W * 0.14)) continue;
+    visibles.push(c);
+  }
   ctx.font = `700 ${Math.max(14, W * 0.02)}px system-ui, sans-serif`;
   ctx.textAlign = 'center';
   for (const c of visibles) {

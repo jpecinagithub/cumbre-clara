@@ -111,3 +111,5 @@ footer a { color: var(--teal2); }
 .peak-label { background: rgba(14,42,46,.85); color: #fff; border: none; border-radius: 6px; font-weight: 700; font-size: 11px; padding: 2px 6px; box-shadow: none; }
 .peak-label::before { display: none; }
 .peak-label.main { background: #e4572e; }
+
+[hidden] { display: none !important; }
